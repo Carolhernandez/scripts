@@ -1,0 +1,68 @@
+---
+title: "template_cho"
+author: "Carolina Hernández Oliver"
+date: "2025-12-17"
+output: html_document
+---
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+```{r}
+
+# Call libraries
+
+library(Seurat)
+library(qs)
+library(ggplot2)
+#library(clusterProfiler)
+# library(patchwork)
+# library("patchwork")
+# library("stringr")
+# library("dplyr")
+# library("data.table")
+# library("reticulate")
+# library("hdf5r")
+
+# set the path for the analysis
+setwd("~/")
+
+```
+
+# common functions
+
+```{r, fig.height=6, fig.width=20}
+
+# read seurat object and name it as seurat
+seurat <-qread("Final_Object_lvl_1.qs")
+
+# see the first 5 lines of the object to see metadata
+head(seurat)
+
+#to access to the object do it with $ and press tab to see metadata as:
+seurat$ 
+  
+# some plots
+
+Seurat::DimPlot(seurat, reduction= "umap", split.by ="model", label = FALSE, pt.size = 0.5, group.by = "final_annotation_lvl1")
+
+DotPlot(seurat, features = c("Jun", "Junb", "Jund", "Fos", "Fosl1", "Fosl2"),split.by = ,group.by = "model") + scale_y_discrete(limits = rev)+ RotatedAxis() +
+  scale_color_gradient2(low = "blue", midpoint = 0, mid = "#FFFFFF", high = "red" , space = "Lab")
+
+Seurat::FeaturePlot(
+    object = seurat,
+    reduction = "umap",
+    pt.size = .5,
+    features = c("Ptprc", "Pecam1", "Pdgfra", "Pdgfrb", "Fap", "Acta2", "Epcam", "Nrp1", "Map2"),
+    order = TRUE)
+
+Seurat::VlnPlot(
+    object = seurat,
+    pt.size = .25,
+    features = astr_vec,
+    group.by = "final_annotation_lvl1",
+    ncol = 4)
+```
